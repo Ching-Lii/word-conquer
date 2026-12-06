@@ -93,6 +93,9 @@
             gap: 7px;
             max-width: 520px;
             margin: 20px auto;
+            
+            /* 👇 修改這裡：增加棋盤下方的空間 👇 */
+            margin-bottom: 50px !important; 
         }
 
         .cell {
@@ -125,11 +128,11 @@
             color: #3457a4;
         }
 
-        /* ===== 新增這裡：控制「請選擇一個空格開始答題！」的往下距離 ===== */
+        /* 👇 修改這裡：增加文字上方的空間，並加上 !important 強制生效 👇 */
         #gameMessage {
-            margin-top: 30px; 
+            margin-top: 20px !important; 
+            padding: 10px 0;
         }
-        /* ========================================================= */
 
         .hidden {
             display: none !important;
@@ -172,6 +175,8 @@
 
             .board {
                 gap: 4px;
+                /* 手機版也確保有足夠空間 */
+                margin-bottom: 40px !important; 
             }
 
             .cell {
@@ -220,7 +225,10 @@
         <div class="panel">
             <h2>🟦 Game Board</h2>
             <p>選擇一個空格，回答英文問題來佔領它！</p>
+            
             <div class="board" id="board"></div>
+            
+            <!-- 這裡的提示文字 -->
             <p id="gameMessage" class="message"></p>
         </div>
 
