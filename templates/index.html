@@ -45,6 +45,7 @@
             padding: 12px 18px;
             font-size: 16px;
             margin: 5px;
+            transition: background 0.2s;
         }
 
         button:disabled {
@@ -55,6 +56,10 @@
         .start-btn {
             background: #3457a4;
             color: white;
+        }
+
+        .start-btn:hover {
+            background: #274382;
         }
 
         .player-settings {
@@ -85,6 +90,7 @@
         .player-card.active {
             border-color: #3457a4;
             background: #e5edff;
+            transform: scale(1.05);
         }
 
         .board {
@@ -111,7 +117,7 @@
             background: #e8edf6;
         }
 
-        .cell.empty:hover {
+        .cell.empty:hover:not(:disabled) {
             background: #cbd8f2;
         }
 
@@ -123,6 +129,7 @@
             font-weight: bold;
             min-height: 25px;
             color: #3457a4;
+            font-size: 18px;
         }
 
         .hidden {
@@ -145,18 +152,20 @@
             text-align: left;
         }
 
-        .option-btn:hover {
+        .option-btn:hover:not(:disabled) {
             background: #dce6ff;
         }
 
         .correct {
             color: #16834a;
             font-weight: bold;
+            font-size: 18px;
         }
 
         .wrong {
             color: #c0392b;
             font-weight: bold;
+            font-size: 18px;
         }
 
         @media (max-width: 480px) {
@@ -231,8 +240,7 @@
 
         <p id="answerMessage"></p>
 
-        <button id="nextBtn" class="start-btn hidden"
-                onclick="nextTurn()">
+        <button id="nextBtn" class="start-btn hidden" onclick="nextTurn()">
             下一位玩家
         </button>
     </div>
@@ -250,50 +258,50 @@
 
 
 <script>
-    let questions = [];
+    // 預設內建題庫（若無連接 Flask 後端時自動使用，方便直接部署成靜態網站）
+    const defaultQuestions = [
+        { question: "「蘋果」的英文是什麼？", options: ["Apple", "Banana", "Orange", "Grape"], answer: "Apple", difficulty: "Easy" },
+        { question: "「圖書館」的英文是什麼？", options: ["Hospital", "Library", "Museum", "Station"], answer: "Library", difficulty: "Easy" },
+        { question: "Which word means '環境'?", options: ["Environment", "Government", "Department", "Equipment"], answer: "Environment", difficulty: "Medium" },
+        { question: "「決定」的英文動詞是？", options: ["Describe", "Decide", "Divide", "Design"], answer: "Decide", difficulty: "Easy" },
+        { question: "Which word means '準時的'?", options: ["Punctual", "Popular", "Patient", "Positive"], answer: "Punctual", difficulty: "Hard" },
+        { question: "「機會」的英文是什麼？", options: ["Opportunity", "Community", "University", "Activity"], answer: "Opportunity", difficulty: "Medium" },
+        { question: "「保護」的英文動詞是？", options: ["Provide", "Protect", "Produce", "Prepare"], answer: "Protect", difficulty: "Easy" },
+        { question: "Which word is a synonym for 'Happy'?", options: ["Joyful", "Angry", "Nervous", "Tired"], answer: "Joyful", difficulty: "Easy" },
+        { question: "「傳統的」英文形容詞是？", options: ["Traditional", "International", "National", "Personal"], answer: "Traditional", difficulty: "Medium" },
+        { question: "「挑戰」的英文是什麼？", options: ["Change", "Charge", "Challenge", "Chance"], answer: "Challenge", difficulty: "Medium" }
+    ];
 
+    let questions = [];
     let players = [];
     let currentPlayer = 0;
-
     let board = Array(36).fill(null);
-
     let selectedCell = null;
     let currentQuestion = null;
-
     let questionPool = [];
-
+    let isAnswering = false; // 防止玩家在答題時狂點其他格子
 
     // 開始遊戲
     async function startGame() {
-
         try {
+            // 嘗試向 Flask 後端取得題庫
             const response = await fetch("/api/questions");
-
-            if (!response.ok) {
-                throw new Error("無法取得題庫");
+            if (response.ok) {
+                const data = await response.json();
+                questions = data.length ? data : defaultQuestions;
+            } else {
+                questions = defaultQuestions;
             }
-
-            questions = await response.json();
-
-            if (!questions.length) {
-                alert("目前題庫是空的！");
-                return;
-            }
-
         } catch (error) {
-            alert("讀取題庫失敗，請確認 Flask 伺服器正在執行。");
-            console.error(error);
-            return;
+            // 如果沒有啟動 Flask（例如直接雙擊開啟 HTML 或放在純靜態網站），自動改用內建題庫
+            console.log("未偵測到 Flask 後端，自動切換為內建題庫模式。");
+            questions = defaultQuestions;
         }
 
-        const count = Number(
-            document.getElementById("playerCount").value
-        );
-
+        const count = Number(document.getElementById("playerCount").value);
         const colors = ["#e76f51", "#457b9d", "#2a9d8f"];
 
         players = [];
-
         for (let i = 0; i < count; i++) {
             players.push({
                 name: "Player " + (i + 1),
@@ -304,12 +312,11 @@
 
         currentPlayer = 0;
         board = Array(36).fill(null);
-
         questionPool = [...questions];
+        isAnswering = false;
 
         document.getElementById("setup").classList.add("hidden");
         document.getElementById("game").classList.remove("hidden");
-
         document.getElementById("questionPanel").classList.add("hidden");
         document.getElementById("resultPanel").classList.add("hidden");
 
@@ -318,18 +325,13 @@
         updateTurn();
     }
 
-
-    // 顯示玩家分數
+    // 顯示玩家分數卡片
     function renderPlayers() {
-
         const container = document.getElementById("players");
-
         container.innerHTML = "";
 
         players.forEach((player, index) => {
-
             const card = document.createElement("div");
-
             card.className = "player-card";
 
             if (index === currentPlayer) {
@@ -342,256 +344,24 @@
             `;
 
             card.style.borderTop = "5px solid " + player.color;
-
             container.appendChild(card);
         });
     }
 
-
-    // 更新目前玩家
+    // 更新目前輪到的玩家提示
     function updateTurn() {
-
-        document.getElementById("turnInfo").textContent =
-            "現在輪到：" + players[currentPlayer].name;
-
+        const current = players[currentPlayer];
+        const turnInfo = document.getElementById("turnInfo");
+        turnInfo.textContent = `👉 現在輪到：${current.name} 選擇格子`;
+        turnInfo.style.color = current.color;
         renderPlayers();
     }
 
-
-    // 顯示棋盤
+    // 顯示 6x6 棋盤
     function renderBoard() {
-
         const container = document.getElementById("board");
-
         container.innerHTML = "";
 
         board.forEach((owner, index) => {
-
-            const cell = document.createElement("button");
-
-            cell.className = "cell";
-
-            if (owner === null) {
-
-                cell.classList.add("empty");
-                cell.textContent = index + 1;
-
-                cell.onclick = () => chooseCell(index);
-
-            } else {
-
-                cell.classList.add("owned");
-                cell.textContent = "P" + (owner + 1);
-
-                cell.style.background = players[owner].color;
-            }
-
-            container.appendChild(cell);
-        });
-    }
-
-
-    // 選擇格子
-    function chooseCell(index) {
-
-        if (board[index] !== null) {
-            return;
-        }
-
-        selectedCell = index;
-
-        showQuestion();
-    }
-
-
-    // 隨機抽題
-    function getRandomQuestion() {
-
-        if (questionPool.length === 0) {
-            questionPool = [...questions];
-        }
-
-        const randomIndex = Math.floor(
-            Math.random() * questionPool.length
-        );
-
-        return questionPool.splice(randomIndex, 1)[0];
-    }
-
-
-    // 顯示題目
-    function showQuestion() {
-
-        currentQuestion = getRandomQuestion();
-
-        const panel = document.getElementById("questionPanel");
-
-        panel.classList.remove("hidden");
-
-        document.getElementById("difficulty").textContent =
-            "Difficulty: " + currentQuestion.difficulty;
-
-        document.getElementById("questionText").textContent =
-            currentQuestion.question;
-
-        document.getElementById("answerMessage").textContent = "";
-
-        document.getElementById("nextBtn").classList.add("hidden");
-
-        const optionsContainer = document.getElementById("options");
-
-        optionsContainer.innerHTML = "";
-
-        currentQuestion.options.forEach((option, index) => {
-
-            const button = document.createElement("button");
-
-            button.className = "option-btn";
-            button.textContent =
-                String.fromCharCode(65 + index) + ". " + option;
-
-            button.onclick = () => checkAnswer(index, button);
-
-            optionsContainer.appendChild(button);
-        });
-
-        panel.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-    }
-
-
-    // 檢查答案
-    function checkAnswer(selectedAnswer, selectedButton) {
-
-        const allButtons = document.querySelectorAll(".option-btn");
-
-        allButtons.forEach(button => {
-            button.disabled = true;
-        });
-
-        const message = document.getElementById("answerMessage");
-
-        if (selectedAnswer === currentQuestion.answer) {
-
-            // 答對：佔領格子
-            board[selectedCell] = currentPlayer;
-
-            const difficulty = currentQuestion.difficulty.toLowerCase();
-
-            let points = 1;
-
-            if (difficulty === "medium") {
-                points = 3;
-            }
-
-            if (difficulty === "hard") {
-                points = 5;
-            }
-
-            players[currentPlayer].score += points;
-
-            selectedButton.classList.add("correct");
-
-            message.innerHTML =
-                `<span class="correct">Correct! +${points} points 🎉</span>`;
-
-        } else {
-
-            // 答錯：不佔領格子
-            selectedButton.classList.add("wrong");
-
-            allButtons.forEach((button, index) => {
-
-                if (index === currentQuestion.answer) {
-                    button.classList.add("correct");
-                }
-            });
-
-            message.innerHTML =
-                `<span class="wrong">Incorrect! The correct answer is: ${
-                    currentQuestion.options[currentQuestion.answer]
-                }</span>`;
-        }
-
-        // 顯示解釋
-        if (currentQuestion.explanation) {
-
-            message.innerHTML +=
-                `<p>${currentQuestion.explanation}</p>`;
-        }
-
-        renderBoard();
-        renderPlayers();
-
-        document.getElementById("nextBtn").classList.remove("hidden");
-    }
-
-
-    // 換下一位玩家
-    function nextTurn() {
-
-        document.getElementById("questionPanel").classList.add("hidden");
-
-        // 確認棋盤是否全部佔滿
-        if (board.every(cell => cell !== null)) {
-            endGame();
-            return;
-        }
-
-        currentPlayer = (currentPlayer + 1) % players.length;
-
-        updateTurn();
-    }
-
-
-    // 遊戲結算
-    function endGame() {
-
-        document.getElementById("game").classList.add("hidden");
-
-        const panel = document.getElementById("resultPanel");
-
-        panel.classList.remove("hidden");
-
-        const highestScore = Math.max(
-            ...players.map(player => player.score)
-        );
-
-        const winners = players.filter(
-            player => player.score === highestScore
-        );
-
-        if (winners.length === 1) {
-
-            document.getElementById("winner").textContent =
-                "🏆 Winner: " + winners[0].name;
-
-        } else {
-
-            document.getElementById("winner").textContent =
-                "🤝 It's a Tie! 平手！";
-        }
-
-        const scores = document.getElementById("finalScores");
-
-        scores.innerHTML = "";
-
-        players.forEach(player => {
-
-            const line = document.createElement("p");
-
-            line.textContent =
-                player.name + "： " + player.score + " points";
-
-            scores.appendChild(line);
-        });
-    }
-
-</script>
-
-</body>
-</html>
 
 
