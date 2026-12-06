@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -57,6 +58,10 @@
             color: white;
         }
 
+        .start-btn:hover {
+            background: #263f7d;
+        }
+
         .player-settings {
             margin: 15px;
         }
@@ -93,9 +98,7 @@
             gap: 7px;
             max-width: 520px;
             margin: 20px auto;
-            
-            /* 👇 修改這裡：增加棋盤下方的空間 👇 */
-            margin-bottom: 50px !important; 
+            margin-bottom: 50px !important;
         }
 
         .cell {
@@ -128,9 +131,8 @@
             color: #3457a4;
         }
 
-        /* 👇 修改這裡：增加文字上方的空間，並加上 !important 強制生效 👇 */
         #gameMessage {
-            margin-top: 20px !important; 
+            margin-top: 20px !important;
             padding: 10px 0;
         }
 
@@ -168,6 +170,26 @@
             font-weight: bold;
         }
 
+        #answerMessage {
+            line-height: 1.7;
+            font-size: 16px;
+            margin: 20px auto;
+            max-width: 550px;
+        }
+
+        #answerMessage p {
+            background: #f1f5ff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        #nextBtn {
+            margin-top: 15px;
+            padding: 14px 30px;
+        }
+
         @media (max-width: 480px) {
             body {
                 padding: 10px;
@@ -175,8 +197,7 @@
 
             .board {
                 gap: 4px;
-                /* 手機版也確保有足夠空間 */
-                margin-bottom: 40px !important; 
+                margin-bottom: 40px !important;
             }
 
             .cell {
@@ -225,10 +246,9 @@
         <div class="panel">
             <h2>🟦 Game Board</h2>
             <p>選擇一個空格，回答英文問題來佔領它！</p>
-            
+
             <div class="board" id="board"></div>
-            
-            <!-- 這裡的提示文字 -->
+
             <p id="gameMessage" class="message"></p>
         </div>
 
@@ -247,7 +267,7 @@
 
         <button id="nextBtn" class="start-btn hidden"
                 onclick="nextTurn()">
-            下一位玩家
+            下一題
         </button>
     </div>
 
@@ -277,11 +297,8 @@
 
     let questionPool = [];
 
-    // 防止同一題被重複作答
+    // 防止同一題重複作答
     let answered = false;
-
-    // 自動換人計時器
-    let turnTimer = null;
 
 
     // 開始遊戲
@@ -424,12 +441,10 @@
     // 選擇格子
     function chooseCell(index) {
 
-        // 已佔領的格子不能選
         if (board[index] !== null) {
             return;
         }
 
-        // 如果正在作答，不允許再選其他格
         if (!document.getElementById("questionPanel").classList.contains("hidden")) {
             return;
         }
@@ -504,15 +519,11 @@
     // 檢查答案
     function checkAnswer(selectedAnswer, selectedButton) {
 
-        // 避免重複作答
         if (answered) {
             return;
         }
 
         answered = true;
-
-        // 停止前一次的計時器
-        clearTimeout(turnTimer);
 
         const allButtons = document.querySelectorAll(".option-btn");
 
@@ -564,33 +575,44 @@
                 }</span>`;
         }
 
-        // 顯示解釋
+        // 顯示解析
         if (currentQuestion.explanation) {
 
-            message.innerHTML +=
-                `<p>${currentQuestion.explanation}</p>`;
+            const explanation = document.createElement("p");
+
+            explanation.textContent =
+                "📖 Explanation: " + currentQuestion.explanation;
+
+            message.appendChild(explanation);
         }
 
         renderBoard();
         renderPlayers();
 
-        // 顯示換人提示
+        // 顯示提示，不自動換人
         document.getElementById("gameMessage").textContent =
-            "本題作答完成，準備換下一位玩家！";
+            "本題作答完成，請閱讀解析後按下「下一題」！";
 
-        // 自動換人：答對或答錯都會執行
-        turnTimer = setTimeout(() => {
-            nextTurn();
-        }, 1500);
+        // 顯示下一題按鈕
+        document.getElementById("nextBtn").classList.remove("hidden");
+
+        // 讓解析與按鈕進入畫面
+        document.getElementById("nextBtn").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
     }
 
 
     // 換下一位玩家
     function nextTurn() {
 
-        // 清除計時器
-        clearTimeout(turnTimer);
+        // 必須先完成本題才能換人
+        if (!answered) {
+            return;
+        }
 
+        // 隱藏題目視窗
         document.getElementById("questionPanel").classList.add("hidden");
 
         // 確認棋盤是否全部佔滿
@@ -607,8 +629,13 @@
         currentQuestion = null;
         answered = false;
 
-        // 更新玩家畫面
+        // 回到棋盤畫面
         updateTurn();
+
+        document.getElementById("game").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     }
 
 
@@ -652,6 +679,11 @@
                 player.name + "： " + player.score + " points";
 
             scores.appendChild(line);
+        });
+
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
         });
     }
 
