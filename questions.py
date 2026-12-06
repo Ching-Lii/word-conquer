@@ -118,5 +118,125 @@ QUESTIONS = [
         "answer": 1,
         "explanation": "comply 為不及物動詞，需加 with",
         "difficulty": "Medium"
-    }
+    },
+    {
+ "question": "Delicious 是什麼意思？",
+        "options": ["美味的", "昂貴的", "危險的", "無聊的"],
+        "answer": 0,
+        "explanation": "delicious（形容詞）意為「美味的、可口的」。其他選項：expensive（昂貴的）、dangerous（危險的）、boring（無聊的）",
+        "difficulty": "Easy"
+    },
+    {
+        "question": "Borrow 是什麼意思？",
+        "options": ["歸還", "借入", "選擇", "忘記"],
+        "answer": 1,
+        "explanation": "borrow（動詞）意為「借入」（向別人借東西來用）；相對地，「借出」則是 lend。其他選項：return（歸還）、choose（選擇）、forget（忘記）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "Arrive 是什麼意思",
+        "options": ["離開", "到達", "等待", "旅行"],
+        "answer": 1,
+        "explanation": "arrive（動詞）意為「到達、抵達」。其他選項：leave（離開）、wait（等待）、travel（旅行）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "Quiet 是什麼意思？",
+        "options": ["吵鬧的", "明亮的", "安靜的", "忙碌的"],
+        "answer": 2,
+        "explanation": "quiet（形容詞）意為「安靜的」。注意不要與拼法相近的 quite（相當、十分）混淆。其他選項：noisy（吵鬧的）、bright（明亮的）、busy（忙碌的）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "Usually 是什麼意思？",
+        "options": ["通常", "很少", "立刻", "從不"],
+        "answer": 0,
+        "explanation": "usually（頻率副詞）意為「通常」。其他選項：seldom / rarely（很少）、immediately（立刻）、never（從不）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "She ______ TV when I called her.",
+        "options": ["watch", "was watching", "watches", "watched"],
+        "answer": 1,
+        "explanation": "後半句 when I called her 為過去式，表示在過去某個時間點，另一個動作正在持續進行，因此主要子句需使用過去進行式 was/were + V-ing，主詞 She 為第三人稱單數，故選 was watching",
+        "difficulty": "Easy"
+     },
+    {
+        "question": " If I ______ time, I will help you.",        "options": ["have", "has", "had", "having"],
+        "answer": 0,
+        "explanation": "在表示未來條件的 If 副詞子句中，文法規則為「以現在式代替未來式」（主要子句 I will help you 用未來式，條件子句用現在簡單式）。主詞為第一人稱 I，動詞用原形 have",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "He has ______ finished his homework.",
+        "options": ["yet", "never", "already", "tomorrow"],
+        "answer": 2,
+        "explanation": "句型為現在完成式 has + p.p. 的肯定句，表示動作「已經」完成，應填入副詞 already。yet多用於疑問句或否定句句尾；never 放此處雖文法通順，但一般測驗題無特殊語境時以 already 為標準搭配；tomorrow 為未來時間，不與完成式連用",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "There isn’t ______ milk in the refrigerator.",
+        "options": ["many", "much", "few", "several"],
+        "answer": 1,
+        "explanation": "milk（牛奶）為不可數名詞。修飾不可數名詞的「許多」要用 much；many、few、several 皆只能修飾「可數複數名詞」",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "We have lived here ______ 2021.",
+        "options": ["for", "at", "on", "since"],
+        "answer": 3,
+        "explanation": "句首使用現在完成式 have lived，後方接的 2021 是一個「過去的時間點」，表示「自從某個時間點至今」需用介系詞 since。for 後方需接「一段時間」（如 for five years）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": " My sister is ______ than me.",
+        "options": ["tall", "taller", "tallest", "more tall"],
+        "answer": 1,
+        "explanation": "句中有比較級關鍵字 than（比……），因此形容詞 tall 需使用比較級。tall 為單音節形容詞，字尾直接加 -er 變成 taller，不可用 more tall",        
+        "difficulty": "Easy"
+     },
+    {
+        "question": "How often do you play basketball?",
+        "options": ["Yesterday", "At school", "Once a week", "Two hours"],
+        "answer": 2,
+        "explanation": "疑問詞 How often 是在詢問「頻率」，因此需選擇表示頻率的答句 Once a week（一週一次）。Yesterday 回答 When；At school 回答 Where；Two hours 回答 How long（持續多久）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": " I stayed at home ______ it was raining.",
+        "options": ["because", "but", "or", "so"],
+        "answer": 0,
+        "explanation": "根據前後文語意，「待在家」是結果，「下雨」是原因，連接原因子句應使用從屬連接詞 because（因為）。but 表轉折（但是）；or 表選擇（或者）；so 表結果（所以）",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "______ you see the movie yesterday?",
+        "options": ["shouldn’t", "can’t", "wouldn’t", "should"],
+        "answer": 3,
+        "explanation": "根據常識與語意，「多喝水」是正面的建議，情態助動詞 should（應該）最符合語境。shouldn't（不應該）、can't（不能）、wouldn't（不會）皆不合句意",
+        "difficulty": "Easy"
+     },
+    {      
+        "question": "You ______ drink more water every day.",
+        "options": ["Did", "Do", "Does", "Are"],
+        "answer": 0,
+        "explanation": "句尾有明確的過去時間副詞 yesterday（昨天），且句中有一般動詞 see，因此疑問句句首必須使用過去式助動詞 Did",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "There are ______ apples than oranges.",
+        "options": ["little", "less", "fewer", "much"],
+        "answer": 2,
+        "explanation": "句中有 than，需用比較級；且後方名詞 apples 為可數複數名詞。few（很少，修飾可數名詞）的比較級為 fewer（較少的）。little 與其比較級 less 皆用於修飾「不可數名詞」",
+        "difficulty": "Easy"
+     },
+    {
+        "question": "I am interested ______ learning English.",
+        "options": ["in", "on", "at", "for"],
+        "answer": 0,
+        "explanation": "固定片語搭配為 be interested in + N. / V-ing，意為「對……感興趣」，介系詞固定用 in",
+        "difficulty": "Easy"
+     }
 ]
+
+
