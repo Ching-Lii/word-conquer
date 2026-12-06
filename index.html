@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Conquer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
+            background: #f1f5ff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            color: #26344a;
+        }
+
+        h1 {
+            color: #3457a4;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            max-width: 750px;
+            margin: 15px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .start-btn {
+            background: #3457a4;
+            color: white;
+        }
+
+        .player-settings {
+            margin: 15px;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        #players {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .player-card {
+            padding: 12px 18px;
+            border-radius: 10px;
+            background: #f1f5ff;
+            min-width: 130px;
+            border: 3px solid transparent;
+        }
+
+        .player-card.active {
+            border-color: #3457a4;
+            background: #e5edff;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 7px;
+            max-width: 520px;
+            margin: 20px auto;
+        }
+
+        .cell {
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 0;
+            color: white;
+            background: #dce4f2;
+            border-radius: 8px;
+        }
+
+        .cell.empty {
+            color: #64748b;
+            background: #e8edf6;
+        }
+
+        .cell.empty:hover {
+            background: #cbd8f2;
+        }
+
+        .cell.owned {
+            cursor: default;
+        }
+
+        .message {
+            font-weight: bold;
+            min-height: 25px;
+            color: #3457a4;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .question-text {
+            font-size: 20px;
+            line-height: 1.5;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            margin: 10px auto;
+            background: #edf2ff;
+            color: #26344a;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            background: #dce6ff;
+        }
+
+        .correct {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .wrong {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .board {
+                gap: 4px;
+            }
+
+            .cell {
+                font-size: 14px;
+            }
+
+            .panel {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>⭐ WORD CONQUER ⭐</h1>
+    <h2>Welcome to Word Conquer!</h2>
+    <p class="subtitle">英文知識大作戰：單字佔格王</p>
+
+    <!-- 遊戲設定 -->
+    <div class="panel" id="setup">
+        <h2>🎮 Game Settings</h2>
+
+        <div class="player-settings">
+            <label for="playerCount">玩家人數：</label>
+            <select id="playerCount">
+                <option value="2">2 位玩家</option>
+                <option value="3">3 位玩家</option>
+            </select>
+        </div>
+
+        <button class="start-btn" onclick="startGame()">
+            開始遊戲
+        </button>
+    </div>
+
+    <!-- 遊戲區域 -->
+    <div id="game" class="hidden">
+
+        <div class="panel">
+            <h2>🏆 Player Scores</h2>
+            <div id="players"></div>
+            <p id="turnInfo" class="message"></p>
+        </div>
+
+        <div class="panel">
+            <h2>🟦 Game Board</h2>
+            <p>選擇一個空格，回答英文問題來佔領它！</p>
+            <div class="board" id="board"></div>
+            <p id="gameMessage" class="message"></p>
+        </div>
+
+    </div>
+
+    <!-- 題目視窗 -->
+    <div id="questionPanel" class="panel hidden">
+        <h2>📝 English Question</h2>
+
+        <p id="difficulty"></p>
+        <h3 id="questionText" class="question-text"></h3>
+
+        <div id="options"></div>
+
+        <p id="answerMessage"></p>
+
+        <button id="nextBtn" class="start-btn hidden"
+                onclick="nextTurn()">
+            下一位玩家
+        </button>
+    </div>
+
+    <!-- 遊戲結算 -->
+    <div id="resultPanel" class="panel hidden">
+        <h2>🎉 Game Over!</h2>
+        <h3 id="winner"></h3>
+        <div id="finalScores"></div>
+
+        <button class="start-btn" onclick="location.reload()">
+            再玩一次
+        </button>
+    </div>
+
+
+<script>
+    let questions = [];
+
+    let players = [];
+    let currentPlayer = 0;
+
+    let board = Array(36).fill(null);
+
+    let selectedCell = null;
+    let currentQuestion = null;
+
+    let questionPool = [];
+
+
+    // 開始遊戲
+    async function startGame() {
+
+        try {
+            const response = await fetch("/api/questions");
+
+            if (!response.ok) {
+                throw new Error("無法取得題庫");
+            }
+
+            questions = await response.json();
+
+            if (!questions.length) {
+                alert("目前題庫是空的！");
+                return;
+            }
+
+        } catch (error) {
+            alert("讀取題庫失敗，請確認 Flask 伺服器正在執行。");
+            console.error(error);
+            return;
+        }
+
+        const count = Number(
+            document.getElementById("playerCount").value
+        );
+
+        const colors = ["#e76f51", "#457b9d", "#2a9d8f"];
+
+        players = [];
+
+        for (let i = 0; i < count; i++) {
+            players.push({
+                name: "Player " + (i + 1),
+                score: 0,
+                color: colors[i]
+            });
+        }
+
+        currentPlayer = 0;
+        board = Array(36).fill(null);
+
+        questionPool = [...questions];
+
+        document.getElementById("setup").classList.add("hidden");
+        document.getElementById("game").classList.remove("hidden");
+
+        document.getElementById("questionPanel").classList.add("hidden");
+        document.getElementById("resultPanel").classList.add("hidden");
+
+        renderPlayers();
+        renderBoard();
+        updateTurn();
+    }
+
+
+    // 顯示玩家分數
+    function renderPlayers() {
+
+        const container = document.getElementById("players");
+
+        container.innerHTML = "";
+
+        players.forEach((player, index) => {
+
+            const card = document.createElement("div");
+
+            card.className = "player-card";
+
+            if (index === currentPlayer) {
+                card.classList.add("active");
+            }
+
+            card.innerHTML = `
+                <strong>${player.name}</strong>
+                <p>Score: ${player.score}</p>
+            `;
+
+            card.style.borderTop = "5px solid " + player.color;
+
+            container.appendChild(card);
+        });
+    }
+
+
+    // 更新目前玩家
+    function updateTurn() {
+
+        document.getElementById("turnInfo").textContent =
+            "現在輪到：" + players[currentPlayer].name;
+
+        renderPlayers();
+    }
+
+
+    // 顯示棋盤
+    function renderBoard() {
+
+        const container = document.getElementById("board");
+
+        container.innerHTML = "";
+
+        board.forEach((owner, index) => {
+
+            const cell = document.createElement("button");
+
+            cell.className = "cell";
+
+            if (owner === null) {
+
+                cell.classList.add("empty");
+                cell.textContent = index + 1;
+
+                cell.onclick = () => chooseCell(index);
+
+            } else {
+
+                cell.classList.add("owned");
+                cell.textContent = "P" + (owner + 1);
+
+                cell.style.background = players[owner].color;
+            }
+
+            container.appendChild(cell);
+        });
+    }
+
+
+    // 選擇格子
+    function chooseCell(index) {
+
+        if (board[index] !== null) {
+            return;
+        }
+
+        selectedCell = index;
+
+        showQuestion();
+    }
+
+
+    // 隨機抽題
+    function getRandomQuestion() {
+
+        if (questionPool.length === 0) {
+            questionPool = [...questions];
+        }
+
+        const randomIndex = Math.floor(
+            Math.random() * questionPool.length
+        );
+
+        return questionPool.splice(randomIndex, 1)[0];
+    }
+
+
+    // 顯示題目
+    function showQuestion() {
+
+        currentQuestion = getRandomQuestion();
+
+        const panel = document.getElementById("questionPanel");
+
+        panel.classList.remove("hidden");
+
+        document.getElementById("difficulty").textContent =
+            "Difficulty: " + currentQuestion.difficulty;
+
+        document.getElementById("questionText").textContent =
+            currentQuestion.question;
+
+        document.getElementById("answerMessage").textContent = "";
+
+        document.getElementById("nextBtn").classList.add("hidden");
+
+        const optionsContainer = document.getElementById("options");
+
+        optionsContainer.innerHTML = "";
+
+        currentQuestion.options.forEach((option, index) => {
+
+            const button = document.createElement("button");
+
+            button.className = "option-btn";
+            button.textContent =
+                String.fromCharCode(65 + index) + ". " + option;
+
+            button.onclick = () => checkAnswer(index, button);
+
+            optionsContainer.appendChild(button);
+        });
+
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+
+    // 檢查答案
+    function checkAnswer(selectedAnswer, selectedButton) {
+
+        const allButtons = document.querySelectorAll(".option-btn");
+
+        allButtons.forEach(button => {
+            button.disabled = true;
+        });
+
+        const message = document.getElementById("answerMessage");
+
+        if (selectedAnswer === currentQuestion.answer) {
+
+            // 答對：佔領格子
+            board[selectedCell] = currentPlayer;
+
+            const difficulty = currentQuestion.difficulty.toLowerCase();
+
+            let points = 1;
+
+            if (difficulty === "medium") {
+                points = 3;
+            }
+
+            if (difficulty === "hard") {
+                points = 5;
+            }
+
+            players[currentPlayer].score += points;
+
+            selectedButton.classList.add("correct");
+
+            message.innerHTML =
+                `<span class="correct">Correct! +${points} points 🎉</span>`;
+
+        } else {
+
+            // 答錯：不佔領格子
+            selectedButton.classList.add("wrong");
+
+            allButtons.forEach((button, index) => {
+
+                if (index === currentQuestion.answer) {
+                    button.classList.add("correct");
+                }
+            });
+
+            message.innerHTML =
+                `<span class="wrong">Incorrect! The correct answer is: ${
+                    currentQuestion.options[currentQuestion.answer]
+                }</span>`;
+        }
+
+        // 顯示解釋
+        if (currentQuestion.explanation) {
+
+            message.innerHTML +=
+                `<p>${currentQuestion.explanation}</p>`;
+        }
+
+        renderBoard();
+        renderPlayers();
+
+        document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+
+    // 換下一位玩家
+    function nextTurn() {
+
+        document.getElementById("questionPanel").classList.add("hidden");
+
+        // 確認棋盤是否全部佔滿
+        if (board.every(cell => cell !== null)) {
+            endGame();
+            return;
+        }
+
+        currentPlayer = (currentPlayer + 1) % players.length;
+
+        updateTurn();
+    }
+
+
+    // 遊戲結算
+    function endGame() {
+
+        document.getElementById("game").classList.add("hidden");
+
+        const panel = document.getElementById("resultPanel");
+
+        panel.classList.remove("hidden");
+
+        const highestScore = Math.max(
+            ...players.map(player => player.score)
+        );
+
+        const winners = players.filter(
+            player => player.score === highestScore
+        );
+
+        if (winners.length === 1) {
+
+            document.getElementById("winner").textContent =
+                "🏆 Winner: " + winners[0].name;
+
+        } else {
+
+            document.getElementById("winner").textContent =
+                "🤝 It's a Tie! 平手！";
+        }
+
+        const scores = document.getElementById("finalScores");
+
+        scores.innerHTML = "";
+
+        players.forEach(player => {
+
+            const line = document.createElement("p");
+
+            line.textContent =
+                player.name + "： " + player.score + " points";
+
+            scores.appendChild(line);
+        });
+    }
+
+</script>
+
+</body>
+</html>
+
+
