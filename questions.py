@@ -210,14 +210,14 @@ QUESTIONS = [
         "difficulty": "Easy"
      },
     {
-        "question": "______ you see the movie yesterday?",
+        "question": "You ______ drink more water every day.",
         "options": ["shouldn’t", "can’t", "wouldn’t", "should"],
         "answer": 3,
         "explanation": "根據常識與語意，「多喝水」是正面的建議，情態助動詞 should（應該）最符合語境。shouldn't（不應該）、can't（不能）、wouldn't（不會）皆不合句意",
         "difficulty": "Easy"
      },
     {      
-        "question": "You ______ drink more water every day.",
+        "question": ": ______ you see the movie yesterday?",
         "options": ["Did", "Do", "Does", "Are"],
         "answer": 0,
         "explanation": "句尾有明確的過去時間副詞 yesterday（昨天），且句中有一般動詞 see，因此疑問句句首必須使用過去式助動詞 Did",
