@@ -237,39 +237,144 @@ QUESTIONS = [
         "explanation": "固定片語搭配為 be interested in + N. / V-ing，意為「對……感興趣」，介系詞固定用 in",
         "difficulty": "Easy"
      },
-     }
- "question": "The company plans to ______ its business operations into Southeast Asia next year.",
+    {
+        "question": "The company plans to ______ its business operations into Southeast Asia next year.",
         "options": ["expand", "expansion", "expansive", "expanded"],
         "answer": 0,
         "explanation": "plan to + 原形動詞。expand (動詞) 拓展",
         "difficulty": "Medium"
     },
-    {
+   {
         "question": "All employees are required to submit their expense reports ______ Friday.",
         "options": ["during", "while", "by", "since"],
         "answer": 2,
         "explanation": "by + 期限，表示「不晚於」某個時間點",
         "difficulty": "Medium"
     },
-    {
+   {
         "question": "The manager decided to postpone the meeting ______ several important documents were missing.",
         "options": ["because", "despite", "although", "unless"],
         "answer": 0,
         "explanation": "because + 完整子句。despite/although 意思不符且接法不同",
         "difficulty": "Medium"
     },
-    {
+   {
         "question": "Customers who purchase more than $500 worth of products will receive a 10% ______.",
         "options": ["discounting", "discounted", "discountable", "discount"],
         "answer": 3,
         "explanation": "數量詞 (10%) 後方需接名詞，選 discount (名詞)",
         "difficulty": "Medium"
     },
-    {
+   {
         "question": " The new software is expected to significantly improve workplace ______.",
         "options": ["productive", "productivity", "productively", "produce"],
         "answer": 1,
         "explanation": "improve + 名詞。productivity (名詞) 生產力",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "Neither the director nor the employees ______ aware of the sudden policy change.",
+        "options": ["is", "was", "were", "be"],
+        "answer": 2,
+        "explanation": "Neither A nor B 採「就近原則」。動詞配合靠近的 employees (複數)，故用 were",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The report must be completed before the deadline, ______?",
+        "options": ["mustn’t it", "doesn’t it", "isn’t it", "won’t it"],
+        "answer": 0,
+        "explanation": "附加問句。前句肯定(must)，後句用否定(mustn't)，主詞為 it",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The company has been experiencing financial difficulties ______ the beginning of the year.",
+        "options": ["for", "during", "from", "since"],
+        "answer": 3,
+        "explanation": "現在完成式。since + 時間點；for + 一段時間",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "Please make sure that all confidential information ______ securely.",
+        "options": ["stores", " is stored", "storing", "have stored"],
+        "answer": 1,
+        "explanation": "被動語態。資訊是被儲存的，故用 be + p.p. (Is stored)",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The conference was canceled ______ the unexpected weather conditions.",
+        "options": ["because", "although", "due to", "therefore"],
+        "answer": 2,
+        "explanation": "due to + 名詞/名詞片語。because 需接完整子句",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "Applicants should have at least three years of professional ______ in marketing.",
+        "options": ["experience", "experiment", "expression", "expectation"],
+        "answer": 0,
+        "explanation": "進實驗室做 experiment（實驗）累積 experience（經驗），看他臉上的 expression（表情）就知道結果符合 expectation（期待）",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The CEO will announce the company’s financial results ______ the annual meeting.",
+        "options": ["among", "between", "beside", "during"],
+        "answer": 3,
+        "explanation": "during + 名詞，表示在某段期間內發生",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The proposal was rejected because it was not financially ______.",
+        "options": ["rely", "feasible", "efficiency", "benefit"],
+        "answer": 1,
+        "explanation": "be動詞後接形容詞。feasible (形容詞) 意為「可行的」。financially feasible = 財務上可行的",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "Employees are encouraged to participate in training programs to enhance their professional ______.",
+        "options": ["develop", "developing", "development", "developed"],
+        "answer": 2,
+        "explanation": "形容詞 professional 後接名詞 development (發展)",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "By the time we arrived at the airport, the plane ______.",
+        "options": ["had already departed", "has already departed", "already departs", "is already departing"],
+        "answer": 0,
+        "explanation": "過去完成式 had + p.p.。表示比抵達(過去)更早發生的動作",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The marketing team worked overtime ______ the project before the deadline.",
+        "options": ["complete", "to complete", "completed", "completion"],
+        "answer": 1,
+        "explanation": "to + 原形動詞 表「目的」 (為了完成...)",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "The company is looking for a candidate who can work independently and handle multiple tasks ______.",
+        "options": ["efficient", "efficiency", "efficiencies", "efficiently"],
+        "answer": 3,
+        "explanation": "副詞修飾動詞。需用副詞 efficiently 修飾動詞 handle",
+        "difficulty": "Medium"
+    },
+   {
+        "question": "Despite ______ several challenges, the company managed to achieve its sales target.",
+        "options": ["face", "faced", "facing", "faces"],
+        "answer": 2,
+        "explanation": "despite + 名詞/動名詞 (V-ing)",
+        "difficulty": "Medium"
+     },
+    {
+        "question": "The new branch office, ______ opened last month, has already attracted many customers.",
+        "options": ["which", "who", "where", "whose"],
+        "answer": 0,
+        "explanation": "非限定關係子句。先行詞為事物 (branch office)，故用 which",
+        "difficulty": "Medium"
+     },
+    {
+        "question": "The shipment will not be delivered until the payment ______ in full.",
+        "options": ["will receive", "is received", "receiving", "has receiving"],
+        "answer": 1,
+        "explanation": "1. Until 子句用現在式代替未來式。2. Payment 是被收到，用被動語態 is received",
         "difficulty": "Medium"
     }
 ]
