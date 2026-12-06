@@ -236,7 +236,42 @@ QUESTIONS = [
         "answer": 0,
         "explanation": "固定片語搭配為 be interested in + N. / V-ing，意為「對……感興趣」，介系詞固定用 in",
         "difficulty": "Easy"
+     },
      }
+ "question": "The company plans to ______ its business operations into Southeast Asia next year.",
+        "options": ["expand", "expansion", "expansive", "expanded"],
+        "answer": 0,
+        "explanation": "plan to + 原形動詞。expand (動詞) 拓展",
+        "difficulty": "Medium"
+    },
+    {
+        "question": "All employees are required to submit their expense reports ______ Friday.",
+        "options": ["during", "while", "by", "since"],
+        "answer": 2,
+        "explanation": "by + 期限，表示「不晚於」某個時間點",
+        "difficulty": "Medium"
+    },
+    {
+        "question": "The manager decided to postpone the meeting ______ several important documents were missing.",
+        "options": ["because", "despite", "although", "unless"],
+        "answer": 0,
+        "explanation": "because + 完整子句。despite/although 意思不符且接法不同",
+        "difficulty": "Medium"
+    },
+    {
+        "question": "Customers who purchase more than $500 worth of products will receive a 10% ______.",
+        "options": ["discounting", "discounted", "discountable", "discount"],
+        "answer": 3,
+        "explanation": "數量詞 (10%) 後方需接名詞，選 discount (名詞)",
+        "difficulty": "Medium"
+    },
+    {
+        "question": " The new software is expected to significantly improve workplace ______.",
+        "options": ["productive", "productivity", "productively", "produce"],
+        "answer": 1,
+        "explanation": "improve + 名詞。productivity (名詞) 生產力",
+        "difficulty": "Medium"
+    }
 ]
 
 
