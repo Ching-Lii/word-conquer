@@ -394,7 +394,7 @@ QUESTIONS = [
         "question": "Her ______ refusal to compromise on even minor procedural details stalled the negotiations for weeks. Colleagues admired her conviction yet lamented how immovable the talks had become.",        
         "options": ["intransigent", "obdurate", "recalcitrant", "adamant"],
         "answer": 0,
-        "explanation": "她在談判中對細節的不妥協，導致協商停滯數週。考點：談判場合拒絕妥協。intransigent(政治上)不讓步的 obdurate（鐵石心腸的）recalcitrant（抗拒權威）",
+        "explanation": "她在談判中對細節的不妥協，導致協商停滯數週。考點：談判場合拒絕妥協。intransigent(政治上)不讓步的 obdurate（鐵石心腸的）recalcitrant（抗拒權威）adamant（堅定的）",
         "difficulty": "Hard"
      },
     {
