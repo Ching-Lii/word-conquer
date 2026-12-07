@@ -376,7 +376,98 @@ QUESTIONS = [
         "answer": 1,
         "explanation": "1. Until 子句用現在式代替未來式。2. Payment 是被收到，用被動語態 is received",
         "difficulty": "Medium"
-    }
+    },
+   {    "question": "Although the committee promised transparency, the final report was deliberately ______ to obscure who authorized the controversial expenditure. Readers searching for accountability found themselves navigating a maze of evasive phrasing.",
+        "options": ["obfuscated", "equivocated", "prevaricated", "dissembled"],
+        "answer": 0,
+        "explanation": "翻譯：這份最終報告被刻意弄得晦澀難懂，以掩蓋是誰批准了爭議性支出。 考點：主詞是「報告(report)」，被動語態。obfuscate(使模糊/混淆) equivocate/prevaricate (多指「人」支吾其詞) dissemble (掩飾真實動機)",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "Rather than offering a genuine apology, the minister issued a ______ statement that acknowledged 「regrettable misunderstandings」while shifting blame onto junior staff. Critics immediately saw through the calculated gesture.",
+        "options": ["specious", "meretricious", "perfunctory", "ostensible"],
+        "answer": 2,
+        "explanation": "翻譯：部長發表了一份敷衍的聲明，把責任推給基層員工。 考點：對比「真正的道歉(genuine apology)」。perfunctory（敷衍的/走過場的）specious（似是而非的）ostensible（表面上的）",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "Her ______ refusal to compromise on even minor procedural details stalled the negotiations for weeks. Colleagues admired her conviction yet lamented how immovable the talks had become.",        
+        "options": ["intransigent", "obdurate", "recalcitrant", "adamant"],
+        "answer": 0,
+        "explanation": "她在談判中對細節的不妥協，導致協商停滯數週。考點：談判場合拒絕妥協。intransigent(政治上)不讓步的 obdurate（鐵石心腸的）recalcitrant（抗拒權威）",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "The historian warned against ______ ancient political factions onto modern parliamentary systems. Such comparisons flatten centuries of institutional evolution into misleading parallels.",
+        "options": ["conflating", "imposing", "equating", "assimilating"],
+        "answer": 1,
+        "explanation": "翻譯：歷史學家警告不要將古代派系強加/套用到現代議會制度上。考點：搭配介系詞 onto。impose A onto B = 將 A 強加於 B 上",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "His ______ remarks during the solemn memorial struck even his closest allies as tone-deaf. What he intended as levity came across as callous disregard for the bereaved.",
+        "options": ["flippant", "facetious", "jocular", "waggish"],
+        "answer": 0,
+        "explanation": "翻譯：他在莊嚴追思會上的輕浮言論，連盟友都覺得不合時宜。考點：莊嚴場合(solemn memorial)的不敬。flippant(輕率的/不敬的) facetious(亂開玩笑的) jocular(愛開玩笑的)",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "Although the dataset appears comprehensive at first glance, closer inspection reveals a ______ bias toward urban respondents. Rural communities are so underrepresented that national generalizations remain tenuous.",
+        "options": ["pervasive", "skewed", "omnipresent", "endemic"],
+        "answer": 1,
+        "explanation": "翻譯：資料集對城市受訪者存在偏差/傾斜，導致全國性結論站不住腳。考點：統計數據的偏差。skewed(偏斜的/扭曲的) pervasive(普遍的) endemic(某地特有的)",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "Rather than refuting her rival's argument directly, he sought to ______ it by implying that her motives were purely self-serving. The tactic distracted the audience from the substance of her evidence.",
+        "options": ["undermine", "subvert", "impugn", "debilitate"],
+        "answer": 0,
+        "explanation": "翻譯：他試圖藉由暗示對手動機自私，來暗中削弱她的論點 考點：搭配受詞「論點(argument)」。undermine(逐步動搖/削弱基礎) impugn(通常針對「人的名譽/誠信」)",        
+        "difficulty": "Hard"
+     },
+    {
+        "question": "The treaty was drafted in such ______ terms that both signatories claimed it endorsed their conflicting border claims. Diplomatic ambiguity had been built in to secure immediate signatures.",
+        "options": ["equivocal", "ambivalent", "dubious", "cryptic"],
+        "answer": 0,
+        "explanation": "翻譯：條約用語模稜兩可，雙方都聲稱條款支持自己的邊界主張。 考點：外交上的含糊不清(ambiguity)。equivocal(可作多種解釋的) ambivalent(內心矛盾的(心理狀態))",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "Years of austerity had ______ public infrastructure to the point where routine storms triggered major outages. Repairing the grid would now require far more than cosmetic maintenance.",
+        "options": ["atrophied", "depleted", "enervated", "effaced"],
+        "answer": 1,
+        "explanation": "翻譯：長年緊縮政策耗盡了公共基礎設施，連例行風暴都會引發大停電。 考點：資源/基礎設施的耗損。deplete(耗盡/嚴重損耗) atrophy(肌肉或能力萎縮) enervate(使人衰弱)",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "Her critique was biting yet remarkably ______; she dismantled the flawed methodology without resorting to personal insults. Even the authors conceded that her objections were fair.",
+        "options": ["dispassionate", "disinterested", "apathetic", "indifferent"],
+        "answer": 1,
+        "explanation": "翻譯：她的批評雖然尖銳卻非常冷靜客觀，沒有訴諸人身攻擊。 考點：對比「尖銳(biting)」與「不人身攻擊」。dispassionate(冷靜客觀的)。disinterested(公正無私的)；apathetic,indifferent(冷漠的)",
+        "difficulty": "Hard"
+     },
+    {      
+        "question": "The memoir offers a ______ portrait of life in the besieged city, capturing both quiet acts of solidarity and sudden bursts of panic. Nothing feels sanitized for outside consumption.",
+        "options": ["poignant", "lugubrious", "maudlin", "lachrymose"],
+        "answer": 0,
+        "explanation": " 翻譯：這本回憶錄對圍城生活提供了令人動容/深刻的描繪，毫無粉飾。 考點：真實且觸動人心的。poignant(深刻動人的/辛酸的) lugubrious/maudlin (偏向「過度悲傷或矯情」的負面貶義)",
+        "difficulty": "Hard"
+     },
+    {
+        "question": " Because the evidence was purely ______, the prosecutor knew it could not sustain a conviction on its own. Without corroborating testimony, the case remained vulnerable on appeal.",
+        "options": ["circumstantial", "incidental", "extraneous", "superfluous"],
+        "answer": 0,
+        "explanation": " 翻譯：因為證據純屬間接證據，檢察官知道單憑此無法定罪。考點：法律固定搭配。circumstantial evidence = 情況證據/間接證據",
+        "difficulty": "Hard"
+     },
+    {
+        "question": "The startup's rapid expansion was built on ______ assumptions about consumer demand that collapsed as soon as promotional discounts ended. Investors had mistaken temporary hype for durable loyalty",
+        "options": ["chimerical", "tenuous", "fallacious", "quixotic"],
+        "answer": 2,
+        "explanation": " 翻譯：新創公司的擴張建立在對消費需求的謬誤假設上。 考點：邏輯上的錯誤。fallacious（謬誤的/基於錯誤推理的） himerical/quixotic（荒誕不切實際的）",
+        "difficulty": "Hard"
+     }     
+ 
 ]
 
 
