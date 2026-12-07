@@ -471,7 +471,7 @@ QUESTIONS = [
         "question": "Even after the scandal broke, his defenders tried to ______ his role in the cover-up as a minor lapse in judgment. Critics argued that minimizing the misconduct distorted the public record.",
         "options": ["extenuate", "mitigate", "palliate", "minimiz"],
         "answer": 3,
-        "explanation": "翻譯：他的辯護者試圖將他在掩蓋事件中的角色淡化/最小化為判斷失誤。 考點：題目後半段直接出現提示詞「minimizing」。minimize(貶低/淡化嚴重性) extenuate/mitigate(減輕罪責或損害)",
+        "explanation": "翻譯：他的辯護者試圖將他在掩蓋事件中的角色淡化/最小化為判斷失誤。 考點：題目後半段直接出現提示詞「minimizing」。minimize(貶低/淡化嚴重性) extenuate/mitigate(減輕罪責或損害) palliate(緩解）",
         "difficulty": "Hard"
     },
    {
