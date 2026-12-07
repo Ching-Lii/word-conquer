@@ -466,6 +466,41 @@ QUESTIONS = [
         "answer": 2,
         "explanation": " 翻譯：新創公司的擴張建立在對消費需求的謬誤假設上。 考點：邏輯上的錯誤。fallacious（謬誤的/基於錯誤推理的） himerical/quixotic（荒誕不切實際的）",
         "difficulty": "Hard"
+     },
+    {
+        "question": "Even after the scandal broke, his defenders tried to ______ his role in the cover-up as a minor lapse in judgment. Critics argued that minimizing the misconduct distorted the public record.",
+        "options": ["extenuate", "mitigate", "palliate", "minimiz"],
+        "answer": 3,
+        "explanation": "翻譯：他的辯護者試圖將他在掩蓋事件中的角色淡化/最小化為判斷失誤。 考點：題目後半段直接出現提示詞「minimizing」。minimize(貶低/淡化嚴重性) extenuate/mitigate(減輕罪責或損害)",
+        "difficulty": "Hard"
+    },
+   {
+        "question": "The scholar's prose is so ______ that even specialists must read every paragraph twice to unpack its argument. While intellectually rigorous, the dense syntax limits its wider reach.",
+        "options": ["abstruse", "esoteric", "arcane", "recondite"],
+        "answer": 0,
+        "explanation": "翻譯：這位學者的文章深奧難懂，連專家都要讀兩遍才能理解。 考點：形容「文句/思想」艱澀。abstruse(深奧晦澀的) esoteric/arcane(偏指「只有內行人才懂的/神秘的」)",
+        "difficulty": "Hard"
+    },
+   {
+        "question": "Rather than confronting the board openly, he used back-channel rumors to ______ support for the restructuring plan. By the time the vote came around, opposition had already fractured.",
+        "options": ["galvanize", "incite", "instigate", "foment"],
+        "answer": 0,
+        "explanation": "翻譯：他利用謠言來激勵/喚起對重組計畫的支持。考點：中性或正面的號召。galvanize(激勵/促使行動) incite/instigate/foment(皆帶有「煽動負面/暴力/衝突」的貶義)",
+        "difficulty": "Hard"
+    },
+   {
+        "question": "The agreement includes a ______ clause allowing either party to withdraw if regulatory approval is delayed beyond eighteen months. Neither side wanted to be trapped in an indefinite standstill.",
+        "options": ["contingent", "fortuitous", "adventitious", "sporadic"],
+        "answer": 0,
+        "explanation": "翻譯：協議包含一項附條件條款，允許在監管延遲時退出。考點：合約法律用語。contingent clause = 附條件條款 fortuitous/adventitious(偶然的)",
+        "difficulty": "Hard"
+    },
+   {
+        "question": "Her ______ praise of the new director seemed transparent to everyone in the room, given how sharply she had criticized him a week earlier. Flattery had clearly replaced candor.",
+        "options": ["sycophantic", "obsequious", "fulsome", "unctuous"],
+        "answer": 2,
+        "explanation": "翻譯：她對新主管過度浮誇/虛情假意的讚美，在大家眼中顯得很刻意。 考點：搭配「讚美(praise)」。fulsome praise = 令人反感的過度奉承 sycophantic/obsequious(多形容「人的諂媚態度」)",
+        "difficulty": "Hard"
      }     
  
 ]
