@@ -461,7 +461,7 @@ QUESTIONS = [
         "difficulty": "Hard"
      },
     {
-        "question": "The startup's rapid expansion was built on ______ assumptions about consumer demand that collapsed as soon as promotional discounts ended. Investors had mistaken temporary hype for durable loyalty",
+        "question": "The startup's rapid expansion was built on ______ assumptions about consumer demand that collapsed as soon as promotional discounts ended. Investors had mistaken temporary hype for durable loyalty.",
         "options": ["chimerical", "tenuous", "fallacious", "quixotic"],
         "answer": 2,
         "explanation": " 翻譯：新創公司的擴張建立在對消費需求的謬誤假設上。 考點：邏輯上的錯誤。fallacious（謬誤的/基於錯誤推理的） himerical/quixotic（荒誕不切實際的）",
