@@ -429,7 +429,7 @@ QUESTIONS = [
         "question": "The treaty was drafted in such ______ terms that both signatories claimed it endorsed their conflicting border claims. Diplomatic ambiguity had been built in to secure immediate signatures.",
         "options": ["equivocal", "ambivalent", "dubious", "cryptic"],
         "answer": 0,
-        "explanation": "翻譯：條約用語模稜兩可，雙方都聲稱條款支持自己的邊界主張。 考點：外交上的含糊不清(ambiguity)。equivocal(可作多種解釋的) ambivalent(內心矛盾的(心理狀態))",
+        "explanation": "翻譯：條約用語模稜兩可，雙方都聲稱條款支持自己的邊界主張。 考點：外交上的含糊不清(ambiguity)。equivocal(可作多種解釋的) ambivalent(內心矛盾的(心理狀態)) dubious(可疑的） ",
         "difficulty": "Hard"
      },
     {
