@@ -501,7 +501,21 @@ QUESTIONS = [
         "answer": 2,
         "explanation": "翻譯：她對新主管過度浮誇/虛情假意的讚美，在大家眼中顯得很刻意。 考點：搭配「讚美(praise)」。fulsome praise = 令人反感的過度奉承 sycophantic/obsequious(多形容「人的諂媚態度」)",
         "difficulty": "Hard"
-     }     
+    },
+   {
+        "question": "The newly discovered manuscripts ______ earlier accounts of the trade route by showing that merchants operated there centuries sooner. Scholars now have to revise their timeline.",
+        "options": ["corroborate", "substantiate", "supplant", "vindicate"],
+        "answer": 2,
+        "explanation": "翻譯：新發現的手稿取代了先前的說法，學者必須修改時間線。 考點：推翻並取代舊觀點。supplant取代(地位/說法) corroborate/substantiate(證實/佐證(與「修改時間線」語意相反))",
+        "difficulty": "Hard"
+    },
+   {
+        "question": "After months of intense litigation, both sides reached a ______ settlement that avoided a costly trial. Neither party got everything it wanted, yet both walked away with certainty.",
+        "options": ["pragmatic", "expedient", "politic", "utilitarian"],
+        "answer": 0,
+        "explanation": "翻譯：經過訴訟，雙方達成了務實的和解，避免了高昂的審判。 考點：注重實際結果。pragmatic(務實的) expedient(常帶有「投機取巧、不顧原則」的貶義)",
+        "difficulty": "Hard"
+   }
  
 ]
 
