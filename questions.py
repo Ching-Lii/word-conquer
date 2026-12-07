@@ -422,7 +422,7 @@ QUESTIONS = [
         "question": "Rather than refuting her rival's argument directly, he sought to ______ it by implying that her motives were purely self-serving. The tactic distracted the audience from the substance of her evidence.",
         "options": ["undermine", "subvert", "impugn", "debilitate"],
         "answer": 0,
-        "explanation": "翻譯：他試圖藉由暗示對手動機自私，來暗中削弱她的論點 考點：搭配受詞「論點(argument)」。undermine(逐步動搖/削弱基礎) impugn(通常針對「人的名譽/誠信」)",        
+        "explanation": "翻譯：他試圖藉由暗示對手動機自私，來暗中削弱她的論點 考點：搭配受詞「論點(argument)」。undermine(逐步動搖/削弱基礎) impugn(通常針對「人的名譽/誠信」) subvert（推翻）",        
         "difficulty": "Hard"
      },
     {
