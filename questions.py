@@ -436,7 +436,7 @@ QUESTIONS = [
         "question": "Years of austerity had ______ public infrastructure to the point where routine storms triggered major outages. Repairing the grid would now require far more than cosmetic maintenance.",
         "options": ["atrophied", "depleted", "enervated", "effaced"],
         "answer": 1,
-        "explanation": "翻譯：長年緊縮政策耗盡了公共基礎設施，連例行風暴都會引發大停電。 考點：資源/基礎設施的耗損。deplete(耗盡/嚴重損耗) atrophy(肌肉或能力萎縮) enervate(使人衰弱)",
+        "explanation": "翻譯：長年緊縮政策耗盡了公共基礎設施，連例行風暴都會引發大停電。 考點：資源/基礎設施的耗損。deplete(耗盡/嚴重損耗) atrophy(肌肉或能力萎縮) enervate(使人衰弱) efface(抹去、消除、擦掉)",
         "difficulty": "Hard"
      },
     {
