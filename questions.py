@@ -515,8 +515,112 @@ QUESTIONS = [
         "answer": 0,
         "explanation": "翻譯：經過訴訟，雙方達成了務實的和解，避免了高昂的審判。 考點：注重實際結果。pragmatic(務實的) expedient(常帶有「投機取巧、不顧原則」的貶義)",
         "difficulty": "Hard"
+    },
+   {
+       "question": "The committee recommended that every applicant _____ a detailed statement outlining the rationale behind their proposal.",
+       "options": ["submits", "submitted", "submit", "has submitted"],
+       "answer": 2,
+       "explanation": "recommend that + S + 原形動詞，屬於要求、建議類動詞引導的虛擬語氣。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "Rarely _____ such an extraordinary combination of intellectual rigor and practical ingenuity.",
+       "options": ["we have witnessed", "have we witnessed", "we witnessed", "did we have witnessed"],
+       "answer": 1,
+       "explanation": "Rarely 置於句首時須使用倒裝句型：Rarely + 助動詞 + 主詞 + 原形動詞。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "Had the researchers taken the potential risks into consideration, the disastrous consequences _____.",
+       "options": ["might have been avoided", "might be avoided", "would avoid", "had been avoided"],
+       "answer": 0,
+       "explanation": "Had + S + 過去分詞為省略 if 的過去完成式假設語氣，主句使用 might have + p.p.。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "Neither the validity of the hypothesis nor the reliability of the experimental results _____ conclusively established.",
+       "options": ["have been", "were", "has been", "are being"],
+       "answer": 2,
+       "explanation": "Neither A nor B 的動詞依 B 決定，B 為單數 reliability，因此使用 has been。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "No sooner _____ the confidential documents than the entire department was summoned for an emergency meeting.",
+       "options": ["the auditor had examined", "had the auditor examined", "did the auditor examined", "the auditor examined"],
+       "answer": 1,
+       "explanation": "No sooner had + S + p.p. + than + S + 過去式，No sooner 置於句首須倒裝。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "The professor's argument was so _____ that even the most skeptical members of the audience found themselves persuaded.",
+       "options": ["tenuous", "compelling", "ambiguous", "arbitrary"],
+       "answer": 1,
+       "explanation": "compelling 意為令人信服的；tenuous 薄弱的；ambiguous 模稜兩可的；arbitrary 武斷的。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "The new regulations are intended to _____ the possibility of financial misconduct rather than merely punish offenders afterward.",
+       "options": ["exacerbate", "mitigate", "preclude", "perpetuate"],
+       "answer": 2,
+       "explanation": "preclude 意為排除、防止某事發生；exacerbate 加劇；mitigate 減輕；perpetuate 使持續。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "The witness provided an _____ account of the incident, leaving investigators uncertain about what had actually occurred.",
+       "options": ["unequivocal", "meticulous", "equivocal", "corroborative"],
+       "answer": 2,
+       "explanation": "equivocal 意為模稜兩可的、含糊不清的；unequivocal 則表示明確無疑的。",
+       "difficulty": "Hard" 
+    },
+   {
+       "question": "It is imperative that the proposed amendments _____ before the legislation is formally enacted.",
+       "options": ["are reviewed", "be reviewed", "will be reviewed", "have reviewed"],
+       "answer": 1,
+       "explanation": "It is imperative that + S + 原形動詞；被動語態使用 be + p.p.。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "The scientist's findings were initially dismissed as _____, but subsequent experiments eventually confirmed their accuracy.",
+       "options": ["plausible", "spurious", "indispensable", "inherent"],
+       "answer": 1,
+       "explanation": "spurious 意為虛假的、站不住腳的；plausible 合理可信的；indispensable 不可或缺的；inherent 固有的。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "_____ the circumstances under which the agreement was signed, the court ruled that the contract was legally binding.",
+       "options": ["Regardless of", "In light of", "By virtue of", "Inasmuch as"],
+       "answer": 0,
+       "explanation": "Regardless of 意為不論、不顧；In light of 鑑於；By virtue of 憑藉；Inasmuch as 因為、既然。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "The CEO, along with several senior executives, _____ accused of concealing crucial information from shareholders.",
+       "options": ["have been", "were", "has been", "are being"],
+       "answer": 2,
+       "explanation": "along with 不影響主詞單複數，真正主詞為單數 CEO，因此使用 has been。",
+       "difficulty": "Hard"
+    },
+   {
+       "question": "The diplomat remained _____ throughout the negotiations, carefully avoiding any expression of personal bias toward either party.",
+       "options": ["indifferent", "disinterested", "apathetic", "reluctant"],
+       "answer": 1,
+       "explanation": "disinterested 在正式語境中可表示公正無私的；indifferent 是不在乎的；apathetic 是冷漠的。",
+       "difficulty": "Hard"
+   },
+  {
+      "question": "Not until the final witness had testified _____ the full extent of the conspiracy.",
+      "options": ["the jury understood", "had the jury understood", "did the jury understand", "the jury had understood"],
+      "answer": 2,
+      "explanation": "Not until 置於句首時，主句須倒裝。使用 did + 主詞 + 原形動詞。",
+      "difficulty": "Hard"
+   },
+  {
+      "question": "The government decided to _____ the use of certain chemicals due to their potentially irreversible environmental effects.",
+      "options": ["prescribe", "proscribe", "circumscribe", "subscribe"],
+      "answer": 1,
+      "explanation": "proscribe 意為禁止；prescribe 開立處方或規定；circumscribe 限制；subscribe 訂閱或認同。",
+      "difficulty": "Hard"
    }
- 
-]
+ ]
 
 
