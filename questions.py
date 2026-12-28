@@ -620,6 +620,41 @@ QUESTIONS = [
       "answer": 1,
       "explanation": "proscribe 意為禁止；prescribe 開立處方或規定；circumscribe 限制；subscribe 訂閱或認同。",
       "difficulty": "Hard"
+   },
+  {
+      "question": "The meeting was ______ because the manager was sick.",
+      "options": ["postponed","postponing","postpone","postponement"],
+      "answer": 0,
+      "explanation": "be動詞 + 過去分詞可形成被動語態。postpone = 延期。",
+      "difficulty": "Medium"
+   },
+  {
+      "question": "Neither the students nor the teacher ______ aware of the schedule change.",
+      "options": [ "were","are", "was","have been"],
+      "answer": 2,
+      "explanation": "Neither A nor B 的動詞通常與靠近動詞的主詞一致。teacher 為單數，因此用 was。",
+      "difficulty": "Medium"
+   },
+  {
+      "question": "If I ______ about the traffic, I would have left earlier.",
+      "options":["know""knew","had known","have known"],
+      "answer": 2,
+      "explanation": "第三類條件句：If + had + p.p., 主詞 + would have + p.p.，表示與過去事實相反的假設。",
+      "difficulty": "Medium"
+   },
+  {
+      "question": "The company is looking for an employee who is capable of ______ under pressure.",
+      "options": [ "work","working","worked","to work"],
+      "answer": 1,
+      "explanation": "be capable of + V-ing，介系詞 of 後面接動名詞。",
+      "difficulty": "Medium"
+   },
+  {
+      "question": "Despite ______ several warnings, he continued to ignore the rules.",
+      "options": ["receive","received","receiving","to receive"],
+      "answer": 2,
+      "explanation": "Despite 是介系詞，後面接名詞或動名詞 V-ing。",
+      "difficulty": "Medium"
    }
  ]
 
